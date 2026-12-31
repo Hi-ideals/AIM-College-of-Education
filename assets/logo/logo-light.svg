@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" role="img" aria-label="AIM College of Education for Women emblem">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2743d2"/><stop offset=".6" stop-color="#6a35d9"/><stop offset="1" stop-color="#b645ac"/></linearGradient></defs>
+<path d="M3 109V45C3 26 23 17 48 2c25 15 45 24 45 43v64z" fill="#fff"/>
+<path d="M10 102V46C10 32 27 24 48 11c21 13 38 21 38 35v56z" fill="none" stroke="#3a2bb8" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M48 27l3.4 7.6 7.6 3.4-7.6 3.4L48 49l-3.4-7.6L37 38l7.6-3.4z" fill="#3a2bb8"/>
+<path d="M46 65c-7-5.500-16-7-27-6.500V88c11-.5 20 1 27 6.500zM50 65c7-5.500 16-7 27-6.500V88c-11-.5-20 1-27 6.500z" fill="#3a2bb8"/>
+</svg>
