@@ -73,8 +73,8 @@ const ICONS = {
   /* ================================================================ HELPERS */
   const each = (list, fn) => list.map(fn).join("");
   const icon = (name, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
-  const tag = (show, label = S.settings.confirmLabel) => show && S.settings.showConfirmTags ? ` <span class="tag">${label}</span>` : "";
-  const note = (text) => S.settings.showConfirmTags && text ? `<p class="note">${icon("info")}<span>${text}</span></p>` : "";
+  const tag = (show, label = S.settings.confirmLabel) => show && (label === S.settings.sampleLabel ? S.settings.showSampleNotes : S.settings.showConfirmTags) ? ` <span class="tag">${label}</span>` : "";
+  const note = (text) => S.settings.showSampleNotes && text ? `<p class="note">${icon("info")}<span>${text}</span></p>` : "";
   const isHere = (url) => url.split("#")[0].replace(/\.html$/, "") === file;
   const ext = (url) => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
   const date = (iso, o = { day: "numeric", month: "long", year: "numeric" }) => new Date(iso + "T00:00").toLocaleDateString("en-IN", o);
@@ -211,7 +211,7 @@ const ICONS = {
   };
   const form = (id, kind, fields, button) => `
     <form id="${id}" class="card p-6 sm:p-8" data-form="${kind}" novalidate>
-      <div hidden><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <div hidden><label>Leave this empty <input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
       <div class="grid gap-5 sm:grid-cols-2">${each(fields, field)}</div>
       <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><button class="btn btn-main">${button}</button><p class="text-sm text-[color:var(--muted)]">${S.forms.privacy}</p></div>
       <div data-result role="status" tabindex="-1"></div>
@@ -276,14 +276,14 @@ const ICONS = {
         <div class="${box} reveal p-8 md:p-11"><h2 class="title">${S.mission.heading}</h2><p class="mt-5 text-lg">${S.mission.text}</p>${ticks(S.mission.points, "mt-5")}<p class="mt-5">${tag(S.mission.confirm)}</p></div>
       </div>` }; },
 
-    "principal-short": () => ({ cls: "section", html: `
+    "chairman-short": () => ({ cls: "section", html: `
       <div class="wrap grid items-center gap-12 md:grid-cols-[1fr_16rem] lg:gap-24">
-        <div class="reveal"><h2 class="title">${T.principalHeading}</h2>
-          <blockquote class="mt-6 font-serif text-2xl leading-snug text-[color:var(--violet)] md:text-3xl">${S.principal.quote}</blockquote>
-          <p class="lead mt-6">${S.principal.excerpt}</p>
-          <p class="mt-6"><strong class="font-semibold">${S.principal.name}</strong>${tag(S.principal.confirm)}<br><span class="text-[color:var(--muted)]">${S.principal.designation}</span></p>
-          <p class="mt-6"><a class="link" href="principal-message.html">${T.principalMore}</a></p></div>
-        <div class="reveal mx-auto w-56 md:w-full">${principalPhoto()}</div>
+        <div class="reveal"><h2 class="title">${T.chairmanHeading}</h2>
+          <blockquote class="mt-6 font-serif text-2xl leading-snug text-[color:var(--violet)] md:text-3xl">${S.chairman.quote}</blockquote>
+          <p class="lead mt-6">${S.chairman.excerpt}</p>
+          <p class="mt-6"><strong class="font-semibold">${S.chairman.name}</strong>${tag(S.chairman.confirm)}<br><span class="text-[color:var(--muted)]">${S.chairman.designation}</span></p>
+          <p class="mt-6"><a class="link" href="chairman-message.html">${T.chairmanMore}</a></p></div>
+        <div class="reveal mx-auto w-56 md:w-full">${chairmanPhoto()}</div>
       </div>` }),
 
     "why-choose": () => ({ cls: "section mist", html: `<div class="wrap">${head(S.whyChoose.heading, S.whyChoose.lead)}<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">${each(S.whyChoose.items, iconRow)}</div></div>` }),
@@ -331,13 +331,13 @@ const ICONS = {
     /* ---- Values ---- */
     values: () => ({ cls: "section mist", html: `<div class="wrap">${head(S.values.heading)}<div class="grid gap-5 md:grid-cols-2">${each(S.values.items, iconRow)}</div></div>` }),
 
-    /* ---- Principal ---- */
-    "principal-full": () => ({ cls: "section", html: `<div class="wrap grid gap-14 md:grid-cols-[16rem_1fr] lg:gap-24">
-      <div class="mx-auto w-56 md:w-full"><div class="md:sticky md:top-32">${principalPhoto()}</div></div>
-      <div class="max-w-2xl"><p class="font-serif text-2xl leading-snug text-[color:var(--violet)] md:text-3xl">${S.principal.quote}</p>
-        <div class="mt-8 grid gap-5 text-lg">${each(S.principal.message, (p) => `<p>${p}</p>`)}</div>
-        <p class="mt-8 text-lg">${S.principal.signOff}<br><strong class="font-semibold">${S.principal.name}</strong>${tag(S.principal.confirm)}<br><span class="text-[color:var(--muted)]">${S.principal.designation}</span></p>
-        <div class="mt-8">${note(T.principalNote)}</div></div></div>` }),
+    /* ---- Chairman ---- */
+    "chairman-full": () => ({ cls: "section", html: `<div class="wrap grid gap-14 md:grid-cols-[16rem_1fr] lg:gap-24">
+      <div class="mx-auto w-56 md:w-full"><div class="md:sticky md:top-32">${chairmanPhoto()}</div></div>
+      <div class="max-w-2xl"><p class="font-serif text-2xl leading-snug text-[color:var(--violet)] md:text-3xl">${S.chairman.quote}</p>
+        <div class="mt-8 grid gap-5 text-lg">${each(S.chairman.message, (p) => `<p>${p}</p>`)}</div>
+        <p class="mt-8 text-lg">${S.chairman.signOff}<br><strong class="font-semibold">${S.chairman.name}</strong>${tag(S.chairman.confirm)}<br><span class="text-[color:var(--muted)]">${S.chairman.designation}</span></p>
+        <div class="mt-8">${note(T.chairmanNote)}</div></div></div>` }),
 
     /* ---- Admission ---- */
     eligibility: () => ({ id: "eligibility", cls: "section", html: `<div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
@@ -395,8 +395,8 @@ const ICONS = {
     map: () => ({ cls: "pb-20", html: `<div class="wrap"><h2 class="sr-only">Map</h2><div class="h-[26rem]">${map()}</div></div>` })
   };
 
-  function principalPhoto() {
-    const p = S.principal.photo;
+  function chairmanPhoto() {
+    const p = S.chairman.photo;
     return arch(p.src ? img(p, 640, 800) : `<span class="grid h-full place-items-center pt-6 text-center text-white">${icon("user-round", "text-7xl !stroke-1")}</span>`) + (p.src ? "" : `<p class="mt-3 text-center text-sm text-[color:var(--muted)]">${T.photoPending}</p>`);
   }
 
@@ -430,6 +430,15 @@ const ICONS = {
     /* Start once the logo has loaded. On a very slow connection, do not wait. */
     const slow = setTimeout(() => finish(true), 2500);
     $(".core", box).decode().then(() => { clearTimeout(slow); if (done) return; box.classList.add("go"); setTimeout(() => finish(false), 2500); }).catch(() => { clearTimeout(slow); finish(true); });
+  }
+
+  /* ========================================================= HIDDEN PAGES */
+  if (!S.settings.showFaculty) {
+    if (pageKey === "faculty") return location.replace("index.html");
+    const keep = (list) => list.filter((l) => l.url !== "faculty.html").map((l) => l.children ? { ...l, children: keep(l.children) } : l);
+    S.navigation = keep(S.navigation);
+    S.footer.quickLinks = keep(S.footer.quickLinks);
+    $("[data-section='faculty-short']")?.remove();
   }
 
   /* ================================================================= RENDER */
@@ -638,7 +647,7 @@ const ICONS = {
     return r === true;
   };
   $$("[data-form]").forEach((f) => {
-    const fields = $$("input, select, textarea", f).filter((el) => el.name !== "_honey"), out = $("[data-result]", f);
+    const fields = $$("input, select, textarea", f).filter((el) => el.name !== "botcheck"), out = $("[data-result]", f);
     fields.forEach((el) => {
       el.addEventListener("blur", () => { if (el.value.trim() || el.hasAttribute("aria-invalid")) checkField(el); });
       el.addEventListener("input", () => { out.innerHTML = ""; if (el.hasAttribute("aria-invalid")) checkField(el); });
@@ -660,19 +669,21 @@ const ICONS = {
       if (button.disabled) return;
       const bad = fields.filter((el) => !checkField(el));
       if (bad.length) { out.innerHTML = ""; return bad[0].focus(); }
-      const to = (F.sendTo[kind] || "").trim();
-      if (!to || !/^https?:$/.test(location.protocol)) return say(true, F.previewHeading, F.previewText, otherWays());
+      if (!/^https?:$/.test(location.protocol)) return say(true, F.previewHeading, F.previewText, otherWays());
+      const key = (F.accessKey[kind] || F.accessKey.enquiry || "").trim();
+      if (!key) return say(true, F.chooseHeading, F.chooseText, otherWays());
 
-      const data = { _subject: F.emailSubject[kind], _template: "table", _captcha: "false", _honey: f.elements._honey.value };
-      fields.forEach((el) => { if (el.value.trim()) data[el.type === "email" ? "email" : labelOf(el)] = el.value.trim(); });
+      const data = { access_key: key, subject: F.emailSubject[kind] };
+      if (f.elements.botcheck.value) data.botcheck = true;
+      fields.forEach((el) => { if (el.value.trim()) data[el.type === "email" ? "email" : labelOf(el) === "Subject" ? "Topic" : labelOf(el)] = el.value.trim(); });
       const label = button.textContent, stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
       button.disabled = true; button.textContent = F.sending; out.innerHTML = "";
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${to}`, { method: "POST", signal: stop.signal, referrerPolicy: "strict-origin-when-cross-origin", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
         const reply = await res.json();
-        /* The service answers "true" or "false" as text. Only a clear yes counts as sent. */
-        if (String(reply.success) === "true") { f.reset(); say(true, F.successHeading, F.successText); }
-        else say(false, F.failHeading, /activat/i.test(reply.message || "") ? F.activateText : F.failText, otherWays());
+        /* Only a clear yes from the service counts as sent. */
+        if (res.ok && reply.success === true) { f.reset(); say(true, F.successHeading, F.successText); }
+        else { console.warn("Form service:", reply.message || reply.body?.message || res.status); say(false, F.failHeading, F.failText, otherWays()); }
       } catch { say(false, F.failHeading, F.failText, otherWays()); }
       finally { clearTimeout(timer); button.disabled = false; button.textContent = label; }
     });

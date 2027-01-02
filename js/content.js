@@ -15,13 +15,14 @@
       { ... } block, paste it below and change the details.
    4. Items marked  confirm: true  show a small pink tag on the website.
       When the college has checked the detail, change it to  confirm: false.
-   5. To hide every tag at once, set  showConfirmTags: false  below.
+   5. "To be confirmed" tags are hidden by  showConfirmTags: false  below.
+      "Sample" tags and pink notes are controlled by  showSampleNotes.
       Do this only after ALL details have been checked.
 
    MUST BE CONFIRMED BY THE COLLEGE BEFORE LAUNCH
    - WhatsApp: check that the mobile number set below is on WhatsApp
    - Office hours and social media links
-   - Names, photos and qualifications of the principal, management and staff
+   - Names, photos and qualifications of the chairman, management and staff
    - Facilities and committees actually available
    - Admission dates, fees, documents, events, academic calendar and circulars
    ========================================================================== */
@@ -33,9 +34,13 @@ const SITE = {
 
   /* ---------------------------------------------------------------- SETTINGS */
   settings: {
-    showConfirmTags: true,
+    showConfirmTags: false,  // true = show the "To be confirmed" tags again
+    showSampleNotes: true,   // false = hide the "Sample" tags and pink notes
     confirmLabel: "To be confirmed",
     sampleLabel: "Sample",
+    /* Faculty & Staff: false = hidden from the menu, footer and home page.
+       Change to true when the names and qualifications are ready. */
+    showFaculty: false,
     /* Opening logo animation:
        "first"  = once, when a visitor first opens the website
        "always" = on every page, every time
@@ -116,7 +121,7 @@ const SITE = {
       { label: "About College",       url: "about.html" },
       { label: "Management",          url: "management.html" },
       { label: "Vision & Mission",    url: "vision-mission.html" },
-      { label: "Principal's Message", url: "principal-message.html" }
+      { label: "Chairman's Message", url: "chairman-message.html" }
     ]},
     { label: "Admission", url: "admission.html" },
     { label: "Faculty & Staff", url: "faculty.html" },
@@ -159,8 +164,8 @@ const SITE = {
     close: "Close",
     eventContact: "Ask the college office",
     aboutMore: "Read more about the college",
-    principalHeading: "Welcome from the principal",
-    principalMore: "Read the full message",
+    chairmanHeading: "Chairman's message",
+    chairmanMore: "Read the full message",
     programmeMore: "See the full programme",
     facultyMore: "Meet all faculty and staff",
     facilitiesMore: "See all facilities",
@@ -182,7 +187,7 @@ const SITE = {
     quickLinks: "Quick links",
     moreLinks: "More",
     contact: "Contact",
-    principalNote: "Sample message. The principal should review and approve the final wording."
+    chairmanNote: "Sample message. The chairman should review and approve the final wording."
   },
 
   /* ---------------------------------------- PAGE TITLES, SEO AND BANNERS
@@ -215,10 +220,10 @@ const SITE = {
       lead: "What we are working towards, and how we go about it each day.",
       image: { src: pic(17), alt: "A straight path through a green meadow towards trees" }
     },
-    principal: {
-      title: "Principal's Message | AIM College of Education for Women, Bidar",
-      description: "A welcome message from the Principal of AIM College of Education for Women, Bidar, to future B.Ed. students and their families.",
-      heading: "Principal's message",
+    chairman: {
+      title: "Chairman's Message | AIM College of Education for Women, Bidar",
+      description: "A welcome message from the Chairman of AIM College of Education for Women, Bidar, to future B.Ed. students and their families.",
+      heading: "Chairman's message",
       lead: "A word of welcome to our students and their families.",
       image: { src: pic(403), alt: "Close view of the keys of an old typewriter" }
     },
@@ -310,7 +315,7 @@ const SITE = {
     label: "Latest news",
     items: [
       { text: "Enquiries are open for the next B.Ed. batch", url: "admission.html#enquiry" },
-      { text: "100 approved seats in the two-year B.Ed. programme", url: "admission.html" },
+      { text: "50 approved seats in the two-year B.Ed. programme", url: "admission.html" },
       { text: "CET Cell code 32027, KEA college code Z256", url: "admission.html#codes" },
       { text: "International Women's Day programme on 8 March", url: "events.html" },
       { text: "Academic calendar is available to download", url: "circulars.html" }
@@ -319,7 +324,7 @@ const SITE = {
 
   /* ---------------------------------------------------- ANIMATED STATISTICS */
   stats: [
-    { value: 100, suffix: "",  label: "approved B.Ed. seats" },
+    { value: 50,  suffix: "",  label: "approved B.Ed. seats" },
     { value: 2,   suffix: "",  label: "years, full time" },
     { value: 20,  suffix: "",  label: "weeks of school internship" },
     { value: 200, suffix: "",  label: "working days a year, at least" }
@@ -336,7 +341,7 @@ const SITE = {
     highlights: [
       { icon: "graduation-cap", title: "B.Ed. programme",  text: "Bachelor of Education for women graduates" },
       { icon: "calendar-days",  title: "Two years",        text: "Full-time study with school internship" },
-      { icon: "badge-check",    title: "100 seats",        text: "Approved intake, NCTE" }
+      { icon: "badge-check",    title: "50 seats",        text: "Approved intake, NCTE" }
     ],
     historyHeading: "Our story",
     historyConfirm: false,
@@ -350,7 +355,7 @@ const SITE = {
       { label: "Location",              value: "Rao Taleem, Bidar, Karnataka" },
       { label: "Programme",             value: "Bachelor of Education (B.Ed.)" },
       { label: "Duration",              value: "Two years, full time" },
-      { label: "Approved intake",       value: "100 seats (NCTE)" },
+      { label: "Approved intake",       value: "50 seats (NCTE)" },
       { label: "Established",           value: "2006-2007" },
       { label: "Managed by",            value: "Al Aziz Welfare and Charitable Trust" },
       { label: "Affiliated to",         value: "Karnataka State Akkamahadevi Women's University, Vijayapura" },
@@ -419,23 +424,25 @@ const SITE = {
     ]
   },
 
-  /* ------------------------------------------------------------- PRINCIPAL */
-  principal: {
+  /* -------------------------------------------------------------- CHAIRMAN
+     Add the chairman's name, photo and approved message here.
+     When they are final, change  confirm: true  to  confirm: false. */
+  chairman: {
     confirm: true,
-    name: "Principal's name",
-    designation: "Principal, AIM College of Education for Women",
-    photo: { src: "", alt: "" },   // e.g. { src: "assets/images/principal.jpg", alt: "Portrait of the principal" }
-    quote: "Teaching is learnt in the company of children, with someone experienced close by.",
-    excerpt: "Welcome to our college. In the next two years you will read, observe, plan, teach, make mistakes and teach again. We will be beside you through all of it.",
+    name: "Chairman's name",
+    designation: "Chairman, Al Aziz Welfare and Charitable Trust",
+    photo: { src: "", alt: "" },   // e.g. { src: "assets/images/chairman.jpg", alt: "Portrait of the chairman" }
+    quote: "When a woman becomes a teacher, a whole generation learns with her.",
+    excerpt: "Our trust runs this college for the women of Bidar and the region who want to teach. We warmly welcome you and your family to it.",
     message: [
       "Dear students and parents,",
-      "Welcome to AIM College of Education for Women.",
-      "Choosing to become a teacher is a serious and generous decision. A teacher's work reaches children she may never meet again, in ways she may never hear about. It deserves careful preparation.",
-      "In the two years of the B.Ed. programme you will study how children learn, deepen your own subject, and spend many weeks in schools. You will observe experienced teachers, plan lessons, teach them, and discuss afterwards what worked and what did not.",
-      "Our college is for women, and we take that responsibility to heart. We want every student to find here a safe place to study, the freedom to ask questions, and the confidence to lead a classroom.",
-      "I invite you to visit us in Rao Taleem, meet our staff and see the college for yourself."
+      "On behalf of the Al Aziz Welfare and Charitable Trust, I welcome you to AIM College of Education for Women, Bidar.",
+      "The college was established in 2006-2007. Its purpose is simple: to prepare women graduates to become capable, confident and caring teachers.",
+      "A good teacher shapes far more than examination results. She gives children curiosity, discipline and self-respect, and her influence stays with their families for years. That is why we see teacher education as a service to society.",
+      "As a trust, our responsibility is to give students a safe and respectful place to study, and to support the staff who guide them. We ask our students to bring sincerity, regular attendance and a willingness to learn from every classroom they enter.",
+      "I invite you to visit our college in Rao Taleem, meet our staff and take the first step towards a meaningful career."
     ],
-    signOff: "With warm wishes,"
+    signOff: "With best wishes,"
   },
 
   /* ------------------------------------------------------------ MANAGEMENT */
@@ -443,7 +450,7 @@ const SITE = {
     heading: "Who guides the college",
     intro: "The college is run by the Al Aziz Welfare and Charitable Trust. Its managing body appoints staff, approves budgets and oversees academic standards. The principal leads the college day to day.",
     members: [
-      { name: "Name to be added", role: "President",        text: "Chairs the managing body and guides its long-term direction.", confirm: true },
+      { name: "Name to be added", role: "Chairman",        text: "Chairs the managing body and guides its long-term direction.", confirm: true },
       { name: "Name to be added", role: "Secretary",        text: "Coordinates administration, recognition and compliance work.", confirm: true },
       { name: "Name to be added", role: "Treasurer",        text: "Oversees budgets, accounts and annual audit.", confirm: true },
       { name: "Name to be added", role: "Member",           text: "Contributes educational and community experience.", confirm: true }
@@ -466,7 +473,7 @@ const SITE = {
     lead: "Six reasons our students give their two years to this college.",
     items: [
       { icon: "users-round",    title: "A college for women",         text: "Study, speak up and lead in a setting built around women students." },
-      { icon: "badge-check",    title: "Approved intake",             text: "100 NCTE-approved seats in the two-year B.Ed. programme." },
+      { icon: "badge-check",    title: "Approved intake",             text: "50 NCTE-approved seats in the two-year B.Ed. programme." },
       { icon: "school",         title: "Practice in real schools",    text: "Observation, lesson practice and a long internship in classrooms." },
       { icon: "hand-heart",     title: "Personal guidance",           text: "Teacher educators who review your lessons with you, one by one." },
       { icon: "map-pin",        title: "In the city",                 text: "Rao Taleem is within Bidar, easy to reach from town and nearby taluks." },
@@ -493,7 +500,7 @@ const SITE = {
       { label: "Award",           value: "Bachelor of Education (B.Ed.)" },
       { label: "Duration",        value: "Two academic years, full time" },
       { label: "Maximum period",  value: "Three years from the date of admission" },
-      { label: "Approved intake", value: "100 seats" },
+      { label: "Approved intake", value: "50 seats" },
       { label: "Working days",    value: "At least 200 a year, not counting admission and examinations" },
       { label: "Attendance",      value: "At least 80% for course work and 90% for internship" },
       { label: "Medium",          value: "Add medium of instruction", confirm: true },
@@ -552,15 +559,21 @@ const SITE = {
 
   /* ----------------------------------------------------------------- FORMS */
   forms: {
-    /* >>> EMAIL ADDRESS THAT RECEIVES EACH FORM. Change it here. <<<
-       Both can be the same, or two different addresses.
-       First time only: when the website is online, send one test form. The
-       service (formsubmit.co) emails this address an "Activate Form" link.
-       Click it once. After that, every form arrives as an email.
-       A new address must be activated again. Leave "" to switch sending off. */
+    /* >>> TO RECEIVE BOTH FORMS BY EMAIL: PASTE YOUR KEY HERE <<<
+       1. Open https://web3forms.com and create a free Access Key using the
+          Gmail address that should receive the forms.
+       2. The key arrives in that mailbox. Paste it between the quote marks.
+       "contact" may stay empty: it then uses the enquiry key too. For a
+       different mailbox, create a second key with that address.
+       Until a key is added, visitors can send by email or WhatsApp instead. */
+    accessKey: {
+      enquiry: "",      // Admission enquiry form
+      contact: ""       // Contact Us form
+    },
+    /* Address used by the "Send by email" button */
     sendTo: {
-      enquiry: "aimbed9@gmail.com",     // Admission enquiry form
-      contact: "aimbed9@gmail.com"      // Contact Us form
+      enquiry: "aimbed9@gmail.com",
+      contact: "aimbed9@gmail.com"
     },
     emailSubject: {
       enquiry: "New B.Ed. admission enquiry from the website",
@@ -592,12 +605,13 @@ const SITE = {
     successText: "The college office will read it and reply to you. For anything urgent, please call.",
     failHeading: "Your message could not be sent",
     failText: "Your answers are still in the form. Please try again, or send them another way:",
-    activateText: "This form is waiting for activation. College staff: open the receiving mailbox, check Spam too, and click the Activate Form link from FormSubmit.",
+    chooseHeading: "Almost done. Choose how to send it",
+    chooseText: "Your details are ready. Tap a button, then press Send:",
     previewHeading: "Your form is filled in correctly",
     previewText: "Nothing has been sent, because forms only work when the website is online.",
     byEmail: "Send by email",
     byWhatsapp: "Send on WhatsApp",
-    privacy: "Your details are emailed to the college through FormSubmit, which keeps a copy for 30 days."
+    privacy: "Your details are used only to answer your message. Online sending uses Web3Forms."
   },
 
   /* --------------------------------------------------------------- FACULTY
